@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Akila{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="text-center py-5">
+  <img src="{% static 'images/profile.png' %}" 
+       alt="Profile Picture"
+       class="rounded-circle shadow mb-4 img-fluid"
+       style="width: 180px; height: 180px; object-fit: cover;">
+  <h1 class="fw-bold">Hi, I'm <span class="text-primary">Akila</span></h1>
+  <p class="lead text-muted">Python Full Stack Trainee | Web Developer</p>
+  <a href="{% url 'projects_page' %}" class="btn btn-warning btn-lg mt-3 shadow-sm">
+    <i class="bx bx-code-alt me-2"></i> View My Work </a>
+</section>
+
+<!-- Career Objective Section -->
+<section id="career-objective" class="py-5 bg-pink">
+  <div class="container">
+    <h2 class="text-center text-black fw-bold mb-4">Career Objective</h2>
+    <p class="lead text-center  px-md-5">
+      🚀 To establish a career as a <strong>Full-Stack Developer</strong>, where I can leverage my skills 
+      in <strong>Python, Django, Flask, SQL, Tkinter</strong>, and modern frontend technologies 
+      to develop impactful, user-friendly applications while continuously learning and growing 
+      with the evolving tech industry.
+    </p>
+  </div>
+</section>
+
+{% endblock %}

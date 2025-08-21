@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section id="about" class="py-5">
+  <div class="container">
+    <h1 class="text-center mb-5 fw-bold">About Me</h1>
+    <div class="row justify-content-center">
+
+      <!-- Text Section -->
+      <div class="col-md-10">
+        <h3 class="fw-bold mb-4 text-center">
+          Hello! I'm <strong>Akila</strong>, a passionate Python Full-Stack Trainee with experience in developing dynamic web applications. 
+          I enjoy transforming ideas into real-world projects that are both user-friendly and elegant.
+        </h3>
+
+        <h4 class="text-secondary text-center">
+          I am specialized in backend development using Python frameworks like Django and Flask, with strong experience in SQL databases. 
+          I also have a solid foundation in frontend technologies such as HTML, CSS, JavaScript, and Bootstrap, and I create desktop applications 
+          with Python’s Tkinter library.
+        </h4>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="py-5 bg-pink">
+  <div class="container">
+    <h2 class="text-center text-black fw-bold mb-5">Skills</h2>
+    <div class="row text-center g-4">
+
+      {% for skill, icon, color, value in skills %}
+      <div class="col-6 col-md-3 skill-card">
+        <div class="card p-3">
+          <div class="icon mb-2" style="font-size: 40px; color: {{ color }};">
+  <i class="{{ icon }}"></i>
+</div>
+
+          <h6 class="fw-bold mb-3">{{ skill }}</h6>
+          <div class="progress" style="height: 15px; border-radius: 10px; overflow: hidden;">
+            <div class="progress-bar" 
+                 role="progressbar" 
+                 style="width: 0%; background-color: {{ color }};" 
+                 data-skill="{{ value }}"
+                 aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              0%
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<a href="{% url 'download_resume' %}" class="btn btn-success mt-3">
+  <i class="bx bxs-download me-2"></i> Download Resume
+</a>
+
+<script>
+// Animate progress bars when they scroll into view
+document.addEventListener('DOMContentLoaded', () => {
+  const skillBars = document.querySelectorAll('.progress-bar');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        const bar = entry.target;
+        const value = bar.getAttribute('data-skill');
+        bar.style.width = value + '%';
+        bar.textContent = value + '%';
+        observer.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  skillBars.forEach(bar => observer.observe(bar));
+});
+
+</script>
+
+{% endblock %}
